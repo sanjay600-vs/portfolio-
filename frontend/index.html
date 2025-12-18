@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sanjay V S | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Sanjay V S</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<header id="home">
+  <div class="profile-container">
+    <img src="sanjaypic.jpeg" class="profile-pic" alt="Sanjay Photo">
+  </div>
+  <h1>Sanjay V S</h1>
+  <p class="typing">Full Stack Developer | Mobile App Developer</p>
+
+  <div class="contact">
+    <span>📞 +91 8438023600</span>
+    <span>📧 sanjayselvaraj600@gmail.com</span>
+    <span>📍 Komarapalayam, Namakkal</span>
+    <span>🌐 github.com/sanjay600-vs</span>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <h2>Career Objective</h2>
+  <p>To pursue a challenging role in a progressive organization where I can utilize my expertise to drive success while continuously growing both personally and professionally.</p>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <h2>Education</h2>
+  <ul>
+    <li><b>M.Sc Software Systems</b> – Kongu Engineering College (CGPA: 7.05) – 2027</li>
+    <li><b>HSC</b> – SSM Matric Higher Secondary School – 2022 – 68%</li>
+    <li><b>SSLC</b> – SSM Matric Higher Secondary School – 2020 – 60%</li>
+  </ul>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <span>C</span><span>Java</span><span>C#</span><span>Python</span>
+    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+    <span>Flutter</span><span>Android Studio</span>
+    <span>MongoDB</span><span>MySQL</span><span>Bootstrap</span>
+  </div>
+
+  <br><br>
+
+  <h2>Skill Proficiency</h2>
+
+<div class="skill-bar">
+  <label>HTML & CSS</label>
+  <div class="bar"><span data-percent="90"></span></div>
+</div>
+
+<div class="skill-bar">
+  <label>Java</label>
+  <div class="bar"><span data-percent="80"></span></div>
+</div>
+
+<div class="skill-bar">
+  <label>Python</label>
+  <div class="bar"><span data-percent="85"></span></div>
+</div>
+
+<div class="skill-bar">
+  <label>Flutter</label>
+  <div class="bar"><span data-percent="75"></span></div>
+</div>
+
+<div class="skill-bar">
+  <label>MongoDB & MySQL</label>
+  <div class="bar"><span data-percent="70"></span></div>
+</div>
+
+<script>
+function animateSkillBars() {
+  const bars = document.querySelectorAll('.bar span');
+
+  bars.forEach(bar => {
+    const percent = bar.getAttribute('data-percent');
+    bar.style.width = percent + "%";
+  });
+}
+
+const skillSection = document.querySelector('#skills'); // change ID if needed
+
+// Trigger only when the user scrolls to the section
+window.addEventListener('scroll', () => {
+  const sectionPos = skillSection.getBoundingClientRect().top;
+  const screenPos = window.innerHeight;
+
+  if (sectionPos < screenPos - 100) {
+    animateSkillBars();
+  }
+});
+</script>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3>Online Fuel Delivery App</h3>
+    <p><b>Duration:</b> July 2023 – Nov 2023</p>
+    <p><b>Role:</b> Document Management</p>
+    <p><b>Tech:</b> Flutter</p>
+    <p>Mobile application to order fuel with location tracking and mechanical item booking.</p>
+  </div>
+
+  <div class="project">
+    <h3>Travel Management System (SKITE)</h3>
+    <p><b>Role:</b> Frontend Developer</p>
+    <p><b>Tech:</b> HTML, CSS</p>
+    <p>Complete travel planning and expense management system.</p>
+  </div>
+
+  <div class="project">
+    <h3>Mentor Connect App</h3>
+    <p>Smart India Hackathon Mobile Application Project.</p>
+  </div>
+
+  <div class="project">
+    <h3>Chocolate Shop Management</h3>
+    <p>Java JDBC academic mini project.</p>
+  </div>
+
+  <div class="project">
+    <h3>Earthmovers App</h3>
+    <p>Academic consultancy mobile application.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <h2>Contact Me</h2>
+
+  <form class="contact-form" id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- BACKEND CONNECTION SCRIPT -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const data = {
+        name: this.name.value,
+        email: this.email.value,
+        message: this.message.value
+    };
+
+    const response = await fetch("http://localhost:5000/send", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        alert("Message Sent Successfully!");
+        this.reset();
+    } else {
+        alert("Failed to send message!");
+    }
+});
+</script>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const reveals = document.querySelectorAll(".section");
+
+  function revealOnScroll() {
+    for (let i = 0; i < reveals.length; i++) {
+      let windowHeight = window.innerHeight;
+      let elementTop = reveals[i].getBoundingClientRect().top;
+      let elementVisible = 120;
+
+      if (elementTop < windowHeight - elementVisible) {
+        reveals[i].classList.add("active");
+      }
+    }
+  }
+
+  reveals.forEach(section => section.classList.add("reveal"));
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+</script>
+
+
+<script>
+(function () {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const data = {
+      name: (form.name.value || "").trim(),
+      email: (form.email.value || "").trim(),
+      message: (form.message.value || "").trim()
+    };
+
+    try {
+      const response = await fetch("http://localhost:5000/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) throw new Error("Network response was not ok: " + response.status);
+
+      let result;
+      try {
+        result = await response.json();
+      } catch (err) {
+        result = { success: false };
+      }
+
+      if (result && result.success) {
+        alert("Message Sent Successfully!");
+        form.reset();
+      } else {
+        alert("Failed to send message!");
+      }
+    } catch (err) {
+      console.error("Contact form error:", err);
+      alert("Failed to send message. Check console for details.");
+    }
+  });
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const reveals = document.querySelectorAll(".section");
+  if (!reveals || reveals.length === 0) return;
+
+  function revealOnScroll() {
+    const windowHeight = window.innerHeight;
+    const elementVisible = 120;
+
+    reveals.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - elementVisible) {
+        el.classList.add("active");
+      }
+    });
+  }
+
+  reveals.forEach(section => section.classList.add("reveal"));
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+});
+</script>
+
+</body>
+</html>
